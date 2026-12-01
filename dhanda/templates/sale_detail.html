@@ -1,0 +1,151 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    @media print {
+        nav,
+        .no-print {
+            display: none !important;
+        
+        }
+          /* Hide buttons */
+        button,
+        .btn {
+            display: none !important;
+        }
+
+        /* Hide messages */
+        .messages,
+        .alert {
+            display: none !important;
+        }
+    }
+</style>
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <div class="text-center mb-4">
+            <h2>INVOICE</h2>
+            <p>Smart Inventory Management System</p>
+        </div>
+
+        <hr>
+
+        <h5>Invoice Details</h5>
+
+        <p>
+            <strong>Invoice Number:</strong>
+            {{ sale.invoice_number }}
+        </p>
+
+        <p>
+            <strong>Sale Date:</strong>
+            {{ sale.sale_date }}
+        </p>
+
+        <hr>
+
+        <h5>Customer Details</h5>
+
+        <p>
+            <strong>Name:</strong>
+            {{ sale.customer_name }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ sale.phone }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ sale.email }}
+        </p>
+
+        <hr>
+
+        <h5>Purchased Products</h5>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in sales_items %}
+
+                    <tr>
+                        <td>{{ item.product.product_name }}</td>
+                        <td>₹{{ item.unit_price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.subtotal }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            No products found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <hr>
+
+        <div class="text-end">
+
+            <h5>
+                Grand Total: ₹{{ sale.grand_total }}
+            </h5>
+
+            <p>
+                <strong>Payment Method:</strong>
+                {{ sale.payment_method }}
+            </p>
+
+            <p>
+                <strong>Amount Tendered:</strong>
+                ₹{{ sale.amount_tendered }}
+            </p>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center mt-3">
+            <h5>Thank You! Visit Again.</h5>
+
+            <button
+                onclick="window.print()"
+                class="btn btn-primary mt-3">
+                Print Invoice
+            </button>
+
+            <a href="{% url 'sale' %}"
+               class="btn btn-secondary mt-3">
+                New Sale
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

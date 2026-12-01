@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Products</title>
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Heading and Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold text-success">
+            Product Management
+        </h2>
+
+        <a href="{% url 'addproduct' %}" class="btn btn-success">
+            + ALL PRODUCTS
+        </a>
+
+    </div>
+
+    <!-- Product Table -->
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped table-hover text-center align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Minimum Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in products %}
+
+                        <tr>
+                            <td>{{ product.id }}</td>
+                            <td>{{ product.product_name }}</td>
+                            <td>{{ product.category }}</td>
+                            <td>₹{{ product.price }}</td>
+                            <td>{{ product.quantity }}</td>
+                            <td>{{ product.minimum_quantity }}</td>
+                            <td>{{ product.expiry_date|default:"N/A" }}</td>
+
+                            <td class="text-nowrap">
+
+                                <!-- Edit -->
+                                <a href="{% url 'edit' product.id %}"
+                                   class="btn btn-primary btn-sm">
+                                    Edit
+                                </a>
+
+                                <!-- Delete -->
+                                <button type="button"
+                                        class="btn btn-danger btn-sm"
+                                        popovertarget="delete-product-{{ product.id }}"
+                                        popovertargetaction="show">
+                                    Delete
+                                </button>
+
+                                <!-- Confirmation Popup -->
+                                <div popover="auto"
+                                     id="delete-product-{{ product.id }}"
+                                     class="p-3 rounded shadow">
+
+                                    <h6>Are you sure you want to delete this product?</h6>
+
+                                    <form action="{% url 'delete' product.id %}"
+                                          method="POST">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Yes, Delete
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-secondary btn-sm"
+                                                popovertarget="delete-product-{{ product.id }}"
+                                                popovertargetaction="hide">
+                                            No
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="text-muted p-4">
+                                No products available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

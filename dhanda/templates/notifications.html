@@ -1,0 +1,85 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Inventory Notifications</h2>
+
+    <!-- Expired Products -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Expired Products</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% for product in expired_products %}
+            <div class="alert alert-danger">
+                <strong>{{ product.product_name }}</strong>
+                - Expired on {{ product.expiry_date|date:"d-m-Y" }}
+            </div>
+
+            {% empty %}
+            <p class="text-success mb-0">
+                No expired products.
+            </p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- Expiring Soon -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-warning">
+            <h5 class="mb-0">Products Expiring Soon</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% for product in expiring_products %}
+            <div class="alert alert-warning">
+                <strong>{{ product.product_name }}</strong>
+                - Expiry date: {{ product.expiry_date|date:"d-m-Y" }}
+            </div>
+
+            {% empty %}
+            <p class="text-success mb-0">
+                No products expiring in the next 30 days.
+            </p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- Low Stock -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-info">
+            <h5 class="mb-0">Low Stock Products</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% for product in low_stock_products %}
+            <div class="alert alert-info">
+                <strong>{{ product.product_name }}</strong>
+                - Available: {{ product.quantity }}
+                - Minimum required: {{ product.minimum_quantity }}
+            </div>
+
+            {% empty %}
+            <p class="text-success mb-0">
+                All products have sufficient stock.
+            </p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

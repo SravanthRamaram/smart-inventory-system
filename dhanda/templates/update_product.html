@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<form method="post">
+{% csrf_token %}
+{{form.as_p}}
+<button type="submit">register</button>
+</form>
+<style>
+.errorlist {color: rgb(253, 0, 84); font-weight: bold; }
+</style>
+{% endblock content %}

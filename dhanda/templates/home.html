@@ -1,0 +1,62 @@
+
+
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Welcome Section -->
+    <div class="text-center p-5 bg-light rounded shadow-sm">
+
+        <h1 class="fw-bold text-primary">
+            Smart Inventory Management System
+        </h1>
+
+        <p class="lead mt-3">
+            Manage your products, track sales, monitor stock
+            and receive expiry alerts in one place.
+        </p>
+
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg mt-3">
+            Get Started
+        </a>
+
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5 text-center">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100 p-3">
+                <h4 class="text-primary">Product Management</h4>
+                <p>
+                    Easily add, update and manage your shop products.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100 p-3">
+                <h4 class="text-success">Sales Management</h4>
+                <p>
+                    Record sales, generate invoices and view sales history.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100 p-3">
+                <h4 class="text-danger">Smart Notifications</h4>
+                <p>
+                    Get alerts for low stock and products nearing expiry.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
